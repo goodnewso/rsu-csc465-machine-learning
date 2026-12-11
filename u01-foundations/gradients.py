@@ -29,6 +29,10 @@ num = [(g(v + h * e) - g(v)) / h for e in np.eye(2)]
 print("gradient of g at (4, 1): exact", grad_g(v),
       "numerical", np.round(num, 3))
 
-for step in range(1, 6):        # gradient descent, learning rate 0.2
-    v = v - 0.2 * grad_g(v)
-    print(f"step {step}: v = {np.round(v, 3)}  g(v) = {g(v):.4f}")
+for lr in [0.05, 0.4, 0.6]:
+    v = np.array([4.0, 1.0])
+    print(f"\nlearning rate {lr}")
+    for step in range(1, 31):
+        v = v - lr * grad_g(v)
+        if step % 5 == 0:
+            print(f"step {step:2d}: v = {np.round(v, 3)}  g(v) = {g(v):.6f}")
